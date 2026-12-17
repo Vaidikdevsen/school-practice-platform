@@ -1,0 +1,26 @@
+{
+  "name": "school-practice-platform",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Unified BoardPrep Next.js platform (single Next.js server in webapp/ + SQL migrations in database/).",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "dev": "npm --prefix webapp run dev",
+    "build": "npm --prefix webapp run build",
+    "start": "npm --prefix webapp run start",
+    "typecheck": "npm --prefix webapp run typecheck",
+    "test": "npm --prefix webapp run test",
+    "migrate": "npm --prefix database run migrate",
+    "migrate:local": "npm --prefix database run migrate:local --",
+    "seed": "npm --prefix database run seed:all"
+  },
+  "dependencies": {
+    "nextjs": "^0.0.3"
+  },
+  "devDependencies": {
+    "supabase": "^3.5.0"
+  }
+}

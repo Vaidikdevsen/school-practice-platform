@@ -1,0 +1,33 @@
+/* Offline, error and not-found screens. */
+.fs-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem 1rem; }
+.fs-card {
+  width: 100%; max-width: 560px; text-align: center; padding: 1.6rem 1.4rem 1.5rem; border-radius: 26px;
+  background:
+    radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--yellow) 18%, transparent), transparent 70%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--yellow) 30%, transparent);
+  box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--navy-deep) 60%, transparent);
+}
+.fs-art { position: relative; display: inline-block; margin-bottom: 0.4rem; }
+.fs-art img { display: block; height: clamp(150px, 34vw, 220px); width: auto; animation: fs-bob 4s ease-in-out infinite alternate; }
+.fs-art::after { /* soft floor shadow */
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -4px; height: 12px; border-radius: 50%;
+  background: color-mix(in srgb, var(--navy-deep) 28%, transparent); filter: blur(5px); z-index: -1;
+}
+.fs-title { margin: 0.6rem 0 0.4rem; font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.15; }
+.fs-text { margin: 0 auto 1.1rem; max-width: 40ch; color: var(--ink-soft); }
+.fs-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.fs-tips { margin: 1.1rem auto 0; padding: 0; list-style: none; max-width: 36ch; text-align: left; font-size: 0.88rem; color: var(--ink-muted); display: grid; gap: 0.35rem; }
+.fs-tips li::before { content: "- "; color: var(--yellow); font-weight: 800; }
+.fs-code { margin: 1rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
+.fs-status { margin: 0.8rem 0 0; min-height: 1.4em; font-size: 0.85rem; color: var(--ink-muted); }
+/* full screen version, shown over the app when the connection drops */
+.fs-overlay { position: fixed; inset: 0; z-index: 300; overflow: auto; background: var(--bg); }
+.fs-toast {
+  position: fixed; left: 50%; bottom: 1.2rem; z-index: 300; transform: translateX(-50%); padding: 0.6rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+  background: var(--yellow); color: var(--navy-deep); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--navy-deep) 60%, transparent);
+  animation: fs-toast 3s ease forwards;
+}
+@keyframes fs-bob { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+@keyframes fs-toast { 0% { opacity: 0; transform: translate(-50%, 12px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) { .fs-art img, .fs-toast { animation: none; } }

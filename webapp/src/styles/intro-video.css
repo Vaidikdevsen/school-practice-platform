@@ -1,0 +1,32 @@
+/* The intro clip has a cream background, so its card uses the same cream and the clip melts into it. */
+.intro-video { display: block; width: 100%; height: auto; background: #f7eed3; border-radius: inherit; }
+.fs-art.has-video { display: block; width: min(30rem, 92vw); margin: 0 auto 0.6rem; border-radius: 18px; overflow: hidden; }
+.fs-art.has-video::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro-video { animation: none; } }
+
+/* ---------- the entry popup ---------- */
+.entry-intro {
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+  background: color-mix(in srgb, #000 58%, transparent); backdrop-filter: blur(6px);
+  animation: entry-fade-in 0.2s ease-out both, entry-gone 0.3s ease-in 6s forwards; /* the second one is a safety timer in plain CSS */
+}
+.entry-intro.is-closing { opacity: 0; transition: opacity 0.26s ease-in; animation: none; }
+html[data-entry-seen] .entry-intro { display: none; }
+.entry-card {
+  position: relative; width: clamp(17rem, 80vw, 31rem); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1.6rem;
+  /* a soft light gradient, not a flat colour; the clip is blended into it below */
+  background: linear-gradient(140deg, #fffaf0 0%, #ffe9d6 48%, #e9ecff 100%);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.35);
+  animation: entry-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.entry-card video {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  /* the clip has a cream background: multiplying it into the gradient lets the gradient show through, and the soft edge hides the clip's border */
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+}
+@keyframes entry-fade-in { from { opacity: 0; } }
+@keyframes entry-pop { from { opacity: 0; transform: scale(0.86); } }
+@keyframes entry-gone { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .entry-intro { display: none; } }

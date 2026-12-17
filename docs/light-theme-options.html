@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BoardPrep: 6 light theme options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#1c1c1c;color:#fff}
+  .bar{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#111;border-bottom:1px solid #333}
+  .bar b{margin-right:6px}
+  .bar button{cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid #555;background:#1b1b1b;color:#fff;padding:7px 13px;border-radius:999px;font:600 13px system-ui}
+  .bar button i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff3}
+  .bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+
+  .page{--bg:#fdf1e3;--card-a:#fff3e4;--card-b:#fde0c2;--hot-a:#f6b17a;--hot-b:#f0955a;--hot-ink:#3a1c0b;
+        --ink:#3a1c0b;--muted:#7a4a2e;--line:#ef9a5e;--accent:#c2500f;--on-accent:#fff;--edge:#e8b25a;--tile:#ecd2b4;
+        --ban-a:#fff1df;--ban-b:#f9cfa3;--sh:rgba(194,80,15,.18)}
+  .page[data-t="2"]{--bg:#f5eee2;--card-a:#fcf7ee;--card-b:#e2e9d3;--hot-a:#e39a72;--hot-b:#cf7650;--hot-ink:#2a1a10;
+        --ink:#2f2a1f;--muted:#5d5a45;--line:#8fa97c;--accent:#a8401f;--edge:#c9b98a;--tile:#d6dfc4;--ban-a:#fbf3e4;--ban-b:#d5e0c0;--sh:rgba(80,100,60,.2)}
+  .page[data-t="3"]{--bg:#fff4ee;--card-a:#ffffff;--card-b:#ffe1d5;--hot-a:#22437a;--hot-b:#14284a;--hot-ink:#fff;
+        --ink:#14243f;--muted:#4a5a78;--line:#f08a6a;--accent:#cf4119;--edge:#f4b39e;--tile:#ffd3c3;--ban-a:#fff;--ban-b:#ffcdb9;--sh:rgba(20,40,74,.18)}
+  .page[data-t="4"]{--bg:#fff8e2;--card-a:#fffdf3;--card-b:#ffeeb4;--hot-a:#f9cf55;--hot-b:#f0ad1a;--hot-ink:#1d2433;
+        --ink:#1d2433;--muted:#555b6e;--line:#eab12a;--accent:#25408f;--edge:#e8c765;--tile:#fbe39a;--ban-a:#fffbe9;--ban-b:#ffe38f;--sh:rgba(37,64,143,.18)}
+  .page[data-t="5"]{--bg:#fff0ea;--card-a:#fff8f5;--card-b:#ffd9d0;--hot-a:#8d3a7d;--hot-b:#6d2a60;--hot-ink:#fff;
+        --ink:#3b1736;--muted:#6e4565;--line:#e98a7a;--accent:#7a2a6b;--edge:#f0b6a8;--tile:#fbcfc5;--ban-a:#fff5f0;--ban-b:#ffc9bc;--sh:rgba(122,42,107,.2)}
+  .page[data-t="6"]{--bg:#eef7f1;--card-a:#fafffc;--card-b:#d3eddf;--hot-a:#ffb872;--hot-b:#f59343;--hot-ink:#2b1706;
+        --ink:#12312a;--muted:#40635a;--line:#74bfa0;--accent:#c85708;--edge:#a9d6c0;--tile:#bfe3d0;--ban-a:#f6fffa;--ban-b:#c6ead8;--sh:rgba(18,80,60,.2)}
+
+  .page{position:relative;overflow:hidden;min-height:calc(100vh - 52px);background:var(--bg);color:var(--ink);padding:34px 6vw 100px;transition:background .25s}
+  .doodle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .doodle *{stroke:var(--line);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .doodle .a{opacity:.55}.doodle .s{opacity:.42;stroke-width:2.2}
+  .doodle .dot{fill:var(--line);stroke:none;opacity:.5}
+  .content{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  h1{font-size:44px;font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin-top:8px}
+  .sel{display:flex;gap:28px;font-size:14px}.sel small{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}.sel b{font-size:18px}
+  .qotd{margin-top:26px;border-radius:26px;padding:18px 24px 18px 110px;position:relative;background:linear-gradient(100deg,var(--ban-a),var(--ban-b));border:1.5px dashed var(--line);box-shadow:0 6px 18px var(--sh)}
+  .qotd .kid{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:68px;height:68px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:34px}
+  .qotd h2{font-size:34px;font-weight:800;color:var(--accent)}
+  .qotd h2::after{content:"";display:block;height:3px;width:260px;background:var(--accent);border-radius:3px;margin:4px 0 8px}
+  h3{font-size:24px;margin:32px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(135deg,var(--card-a),var(--card-b));border:1.5px solid var(--edge);box-shadow:0 6px 18px var(--sh);transition:transform .15s}
+  .card:hover{transform:translateY(-3px)}
+  .card .ic{width:52px;height:52px;border-radius:14px;background:var(--tile);display:grid;place-items:center;font-size:24px;flex:none}
+  .card b{display:block;font-size:17px}.card small{color:var(--muted)}.card .go{margin-left:auto;font-size:20px;color:var(--muted)}
+  .card.hot{background:linear-gradient(135deg,var(--hot-a),var(--hot-b));border-color:var(--accent);color:var(--hot-ink)}
+  .card.hot small,.card.hot .go{color:inherit;opacity:.85}
+  .card.hot .ic{background:var(--accent);color:var(--on-accent)}
+  .fab{position:absolute;right:28px;bottom:26px;z-index:5;background:var(--accent);color:var(--on-accent);padding:14px 22px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px var(--sh)}
+  .name{position:absolute;left:16px;bottom:14px;z-index:5;font-size:13px;max-width:60%;color:var(--muted)}
+  .name b{color:var(--ink);font-size:15px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:34px}.qotd{padding-left:100px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>BoardPrep light themes</b>
+  <button data-t="1"><i style="background:#f0955a"></i>1 Tangerine Cream</button>
+  <button data-t="2"><i style="background:#8fa97c"></i>2 Terracotta &amp; Sage</button>
+  <button data-t="3"><i style="background:#14284a"></i>3 Coral &amp; Navy</button>
+  <button data-t="4"><i style="background:#f0ad1a"></i>4 Marigold &amp; Ink</button>
+  <button data-t="5"><i style="background:#6d2a60"></i>5 Peach &amp; Plum</button>
+  <button data-t="6"><i style="background:#74bfa0"></i>6 Mint &amp; Tangerine</button>
+</div>
+
+<div class="page" id="page" data-t="1">
+  <svg class="doodle" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle class="dot" cx="3" cy="3" r="1.8"/></pattern></defs>
+    <g class="a"><circle cx="1180" cy="-20" r="80"/><circle cx="1180" cy="-20" r="125"/><circle cx="1180" cy="-20" r="170"/><circle cx="1180" cy="-20" r="215"/><circle cx="1180" cy="-20" r="260"/>
+      <path d="M0 40 L220 230 Q260 262 300 262"/><path d="M1260 220 L1400 330"/><path d="M1030 560 L1260 900"/>
+      <rect x="1060" y="560" width="300" height="180" rx="90" transform="rotate(-8 1200 650)"/>
+      <circle cx="160" cy="980" r="150"/><circle cx="160" cy="980" r="200"/><circle cx="160" cy="980" r="250"/><circle cx="160" cy="980" r="300"/>
+      <circle cx="260" cy="248" r="11"/><circle cx="880" cy="270" r="11"/><circle cx="60" cy="520" r="22"/><circle cx="1330" cy="110" r="9"/>
+      <path d="M760 70 l22 22 l-22 22 l-22 -22z"/><path d="M110 290 l16 16 l-16 16 l-16 -16z"/><path d="M1170 260 l22 22 M1192 260 l-22 22"/></g>
+    <rect x="0" y="140" width="200" height="300" fill="url(#dots)" transform="skewY(18)"/><rect x="1230" y="180" width="170" height="260" fill="url(#dots)"/>
+    <!-- school sketches -->
+    <g class="s">
+      <g transform="translate(70 650) rotate(-25)"><rect x="0" y="0" width="22" height="90" rx="3"/><path d="M0 90 L11 112 L22 90"/><path d="M0 18 H22"/></g>
+      <g transform="translate(1290 470)"><circle cx="0" cy="0" r="6"/><ellipse rx="44" ry="16"/><ellipse rx="44" ry="16" transform="rotate(60)"/><ellipse rx="44" ry="16" transform="rotate(120)"/></g>
+      <g transform="translate(1150 800)"><path d="M0 0 h26 M6 0 v34 L-14 70 q-4 10 6 10 h46 q10 0 6 -10 L30 34 v-34"/><path d="M-6 56 h50"/></g>
+      <g transform="translate(560 800)"><path d="M0 20 q40 -20 70 6 q30 -26 70 -6 v60 q-40 -20 -70 6 q-30 -26 -70 -6z"/><path d="M70 26 v60"/></g>
+      <g transform="translate(980 60)"><path d="M0 30 a26 26 0 1 1 40 0 q-8 10 -8 22 h-24 q0 -12 -8 -22z"/><path d="M10 62 h20 M13 70 h14"/></g>
+      <g transform="translate(40 120)"><path d="M0 60 L60 60 L0 0z"/><path d="M12 48 v-14 M24 48 v-8 M36 48 v-14"/></g>
+      <path d="M440 120 q18 -26 36 0 t36 0 t36 0"/><path d="M1000 860 q18 -26 36 0 t36 0 t36 0"/>
+    </g>
+  </svg>
+
+  <div class="content">
+    <header>
+      <div><h1>Study</h1><p class="sub">Pick a practice area, or take today's question on the ribbon.</p></div>
+      <div class="sel"><div><small>Preview class</small><b>Class 10 ⌄</b></div><div><small>Preview section</small><b>Section A ⌄</b></div></div>
+    </header>
+    <div class="qotd"><div class="kid">💡</div><h2>Question of the day</h2><div>No questions scheduled for Class 10 today. Check back tomorrow!</div></div>
+    <h3>Practice</h3>
+    <div class="grid">
+      <div class="card"><div class="ic">❓</div><div><b>Previous-year papers</b><small>Original CBSE PDFs</small></div><span class="go">›</span></div>
+      <div class="card hot"><div class="ic">✅</div><div><b>Mock tests</b><small>Full timed papers</small></div><span class="go">›</span></div>
+      <div class="card"><div class="ic">🔄</div><div><b>Revision</b><small>Cheat sheets and short videos</small></div><span class="go">›</span></div>
+      <div class="card"><div class="ic">📊</div><div><b>My results</b><small>Every test you took</small></div><span class="go">›</span></div>
+      <div class="card"><div class="ic">📣</div><div><b>Announcements</b><small>School updates and notices</small></div><span class="go">›</span></div>
+    </div>
+    <h3>Learn and ask</h3>
+    <div class="grid">
+      <div class="card hot"><div class="ic">💬</div><div><b>Doubts</b><small>Write what you could not understand</small></div><span class="go">›</span></div>
+      <div class="card"><div class="ic">📖</div><div><b>Digital books</b><small>Read your books on screen</small></div><span class="go">›</span></div>
+    </div>
+  </div>
+  <div class="fab">✦ Ask AI</div>
+  <div class="name" id="name"></div>
+</div>
+
+<script>
+  const names={
+    1:["Tangerine Cream","Warm cream page, orange sketches, burnt-orange buttons. The orange version of your current look."],
+    2:["Terracotta & Sage","Calm and earthy. Sage-green sketches, terracotta buttons. Easy on the eyes for long study sessions."],
+    3:["Coral & Navy","Crisp and confident. Coral sketches and buttons, with navy highlight cards for contrast."],
+    4:["Marigold & Ink","Sunny yellow-gold page with ink-blue buttons. Cheerful and very readable."],
+    5:["Peach & Plum","Soft peach page, plum buttons and highlight cards. Elegant and a little premium."],
+    6:["Mint & Tangerine","Fresh mint sketches with tangerine highlights. Light, playful and modern."]
+  };
+  const page=document.getElementById('page'),nm=document.getElementById('name');
+  function set(t){page.dataset.t=t;nm.innerHTML="<b>"+names[t][0]+"</b><br>"+names[t][1];
+    document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));}
+  document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>set(b.dataset.t));
+  set(1);
+</script>
+</body>
+</html>

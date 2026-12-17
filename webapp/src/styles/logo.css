@@ -1,0 +1,31 @@
+/* BoardPrep logo: the moving owl (and, on wide screens, its name under it) on a transparent background. */
+.logo-lockup { display: inline-flex; align-items: center; line-height: 1; color: var(--ink); }
+.logo-mark { height: 3.6rem; width: auto; flex: none; display: block; }
+/* The owl is dark navy, so on a dark page it gets a thin light outline and soft glow to stay readable. */
+.logo-mark { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.28)); }
+:root[data-theme="light"] .logo-mark { filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--yellow) 30%, transparent)); }
+
+/* the still owl is only for people who want less motion, and lite mode */
+.logo-still { display: none; }
+@media (prefers-reduced-motion: reduce) { .logo-anim { display: none; } .logo-still { display: block; } }
+html[data-lite="1"] .logo-anim { display: none; }
+html[data-lite="1"] .logo-still { display: block; }
+
+/* the name: shown only where the top bar has room, and only the version that suits the theme */
+.logo-word { display: none; height: 1rem; min-height: 14px; max-height: 22px; width: auto; }
+@media (min-width: 900px) {
+  :root { --topbar-h: 72px; }
+  /* the name sits to the right of the owl */
+  .topbar .logo-lockup:not(.on-color) { flex-direction: row; gap: 0.55rem; }
+  .topbar .logo-word { height: 1.35rem; max-height: 26px; }
+  .topbar .logo-word.on-dark { display: block; }
+  :root[data-theme="light"] .topbar .logo-word.on-dark { display: none; }
+  :root[data-theme="light"] .topbar .logo-word.on-light { display: block; }
+}
+.topbar .logo-mark { height: 3.4rem; max-height: 58px; min-height: 46px; }
+@media (min-width: 900px) { .topbar .logo-lockup .logo-mark { height: 3rem; max-height: 52px; min-height: 44px; } }
+
+.logo-lockup.size-splash .logo-mark { height: clamp(7rem, 30vw, 11rem); }
+
+/* on the orange sign-in header the owl needs no outline */
+.logo-lockup.on-color .logo-mark { height: 4.2rem; filter: none; }

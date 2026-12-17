@@ -1,0 +1,21 @@
+.claude/
+.claude/skills/
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+*.log
+.DS_Store
+
+~$*
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.tmp.driveupload
+.data/
+
+# deployer secrets and runtime data
+deployer/deployer.config.json
+deployer/run-deployer.cmd

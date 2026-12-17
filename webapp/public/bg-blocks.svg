@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <g transform="rotate(-6 300 150)"><rect x="-200" y="-90" width="900" height="420" rx="70" fill="#efd6c6"/></g>
+  <g transform="rotate(8 1400 600)"><rect x="1050" y="380" width="800" height="470" rx="90" fill="#e8c9b6"/></g>
+  <rect x="1330" y="-120" width="420" height="330" rx="70" fill="#98604a" transform="rotate(10 1500 40)"/>
+  <rect x="-160" y="640" width="520" height="460" rx="80" fill="#f1ddd0" transform="rotate(-8 100 860)"/>
+  <rect x="640" y="820" width="360" height="260" rx="60" fill="#3f2205" opacity=".9" transform="rotate(5 820 950)"/>
+</svg>

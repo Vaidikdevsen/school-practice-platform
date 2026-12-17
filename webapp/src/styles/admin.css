@@ -1,0 +1,828 @@
+@import "./teacher.css";
+@import "./study-tools.css";
+/*
+ * Admin Panel responsive layer.
+ * Everything here is scoped to .adm-shell so the Teacher and Student views are untouched.
+ * Layout-only inline styles from the admin pages were moved into these classes so the
+ * mobile media queries can actually take effect (inline styles always win over CSS rules).
+ *
+ * Breakpoints follow the Teacher dashboard pattern:
+ *   900px  – tablet KPI grids
+ *   640px  – toolbars and filter groups stack
+ *   540px  – forms become one column, class chips become one per row
+ *   480px  – fixed-pixel edit grids stack, action rows expand
+ *   425px  – module nav becomes 2×2, header action buttons fill the row
+ *   400px  – modal / form actions stack full width
+ *   360px  – narrowest phones: module nav becomes a single clean column
+ *   320px  – single-column KPI cards
+ */
+
+/* ==========================================================================
+   1. SHELL, BANNER & QUICK SWITCHES
+   ========================================================================== */
+
+.adm-banner {
+  max-width: 1000px;
+}
+
+.adm-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.adm-banner-left > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.adm-banner-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.adm-quick-switch {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.adm-shell .adm-quick-switch:focus-visible,
+.adm-shell .adm-module-nav .tch-chip:focus-visible {
+  border-radius: 999px;
+}
+
+.adm-quick-switch--teacher {
+  color: var(--yellow);
+  border-color: color-mix(in srgb, var(--yellow) 45%, transparent);
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
+}
+
+.adm-quick-switch--teacher:hover {
+  background: var(--yellow);
+  color: var(--on-emerald, #000);
+}
+
+.adm-quick-switch--student {
+  color: var(--ink);
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+.adm-quick-switch--student:hover {
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 16%, var(--surface));
+}
+
+/* ==========================================================================
+   2. THEMED BUTTONS
+   The admin panel used .btn-secondary without any stylesheet defining it, so
+   the browser fell back to its default grey button face. Give it the app's
+   yellow/cream accent treatment instead.
+   ========================================================================== */
+
+.adm-shell .btn-secondary {
+  background: color-mix(in srgb, var(--yellow) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--yellow) 42%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cream) 8%, transparent);
+}
+
+.adm-shell .btn-secondary:hover:not(:disabled) {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--on-emerald, #000);
+}
+
+.adm-shell .btn-secondary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--yellow) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.adm-shell .adm-back-dashboard {
+  min-height: 42px;
+  padding: 0.45rem 1rem;
+  gap: 0.55rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--yellow) 42%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cream) 10%, transparent);
+  white-space: nowrap;
+}
+
+.adm-shell .tch-back-wrap {
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+.adm-shell .adm-back-dashboard:hover {
+  color: var(--on-emerald, #000);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.adm-shell .adm-back-dashboard:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--yellow) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* Table actions stay on one line; the table wrapper already scrolls sideways. */
+.adm-shell .tch-table .btn {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. MODULE NAV & CLASS FILTER
+   ========================================================================== */
+
+.adm-module-nav {
+  padding: 0.4rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 1px solid var(--line);
+  justify-content: center;
+}
+
+.adm-module-nav .tch-chip {
+  max-width: 100%;
+}
+
+.adm-class-filter {
+  margin-top: 0;
+}
+
+.adm-subject-tabs {
+  justify-content: flex-start;
+  padding: 0.45rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  border: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+}
+
+/* ==========================================================================
+   3. HEADER / TITLES
+   ========================================================================== */
+
+.adm-shell .tch-title {
+  overflow-wrap: anywhere;
+}
+
+.adm-shell code {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   4. SHARED TOOLBARS, FILTER BARS & BLOCK HEADERS
+   ========================================================================== */
+
+.adm-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.adm-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.adm-filter-stack {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.adm-search {
+  width: 100%;
+  min-width: 0;
+}
+
+.adm-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.adm-filter-group {
+  justify-content: flex-start;
+  margin: 0;
+  width: auto;
+  min-width: 0;
+}
+
+.adm-filter-group--end {
+  justify-content: flex-end;
+}
+
+.adm-block-head-text {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.adm-block-head-text > div {
+  min-width: 0;
+}
+
+.adm-block-head-text h2 {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   5. KPI CARDS
+   ========================================================================== */
+
+/* Storage has three KPI cards, so it needs its own 3 → 2 → 1 responsive grid. */
+.adm-stats-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.adm-stats-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 600px;
+}
+
+.adm-shell .tch-stat {
+  min-width: 0;
+}
+
+/* Lower font size slightly for text headings ("Users", "Audit") inside KPI stat cards */
+.adm-shell .tch-stat-num.adm-stat-word,
+.tch-stat-num.adm-stat-word {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 540px) {
+  .adm-shell .tch-stat-num.adm-stat-word,
+  .tch-stat-num.adm-stat-word {
+    font-size: clamp(1.12rem, 4.2vw, 1.3rem);
+  }
+}
+
+.adm-shell .tch-stat-label,
+.adm-shell .tch-stat-sub {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   6. FORMS & EDIT GRIDS
+   ========================================================================== */
+
+.adm-form-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.adm-form-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.adm-edit-grid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.adm-edit-grid--wide {
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+
+.adm-edit-grid-3 {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 90px;
+  gap: 0.5rem;
+}
+
+.adm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   7. MODALS
+   ========================================================================== */
+
+.adm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.adm-modal--blur {
+  backdrop-filter: blur(4px);
+}
+
+.adm-modal-card {
+  width: 100%;
+  max-width: 580px;
+  padding: 1.75rem;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.adm-modal-card--md {
+  max-width: 540px;
+  padding: 1.5rem;
+}
+
+.adm-modal-card--sm {
+  max-width: 480px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.adm-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.adm-modal-head > div {
+  min-width: 0;
+}
+
+.adm-modal-tabs {
+  justify-content: flex-start;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.adm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.adm-modal-actions--center {
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   8. BULK IMPORT
+   ========================================================================== */
+
+.adm-bulk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.adm-bulk-preview {
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.adm-bulk-preview .tch-table {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.adm-bulk-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.adm-bulk-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   9. DOUBTS / AI AUDIT
+   ========================================================================== */
+
+.adm-tab-chip {
+  max-width: 100%;
+}
+
+.adm-label-short {
+  display: none;
+}
+
+.adm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.adm-doubt-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.adm-doubt-actions--end {
+  justify-content: flex-end;
+}
+
+.adm-doubt-actions--spread {
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   10. LONG CONTENT SAFETY (emails, slugs, storage paths, keywords)
+   ========================================================================== */
+
+.adm-item-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.adm-item-copy strong,
+.adm-item-copy small,
+.adm-item-copy code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.adm-kw-tag {
+  font-size: 0.74rem;
+  padding: 2px 9px;
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.adm-shell .tch-answer,
+.adm-shell .tch-item-top > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   11. PDF PREVIEW MODAL
+   ========================================================================== */
+
+.adm-modal--pdf {
+  z-index: 1000;
+}
+
+.adm-pdf-card {
+  width: 100%;
+  max-width: 900px;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.3rem;
+}
+
+.adm-pdf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.adm-pdf-head > div {
+  min-width: 0;
+}
+
+.adm-pdf-frame {
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #1a1a1a;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .adm-stats-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-shell {
+    gap: 0.95rem;
+  }
+  .adm-shell .tch-content {
+    gap: 1rem;
+  }
+
+  .adm-banner {
+    align-items: stretch;
+  }
+  .adm-banner-left {
+    align-items: flex-start;
+  }
+  .adm-banner-links {
+    width: 100%;
+    gap: 0.45rem;
+  }
+  .adm-quick-switch {
+    padding: 0.3rem 0.75rem;
+  }
+
+  .adm-toolbar {
+    align-items: stretch;
+  }
+  .adm-toolbar .adm-toolbar-group {
+    width: 100%;
+  }
+  .adm-toolbar .btn {
+    flex: 1 1 auto;
+  }
+  .adm-filter-row {
+    align-items: stretch;
+  }
+  .adm-filter-group,
+  .adm-filter-group--end {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .adm-block-head-text {
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+  .adm-shell .btn {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  /* Long admin chip labels wrap instead of overflowing the card. */
+  .adm-shell .tch-chips .tch-chip {
+    white-space: normal;
+  }
+
+  .adm-module-nav {
+    padding: 0.4rem;
+    border-radius: 14px;
+    gap: 0.45rem;
+  }
+
+  /* One class scope chip per row, label left and count badge right. */
+  .adm-class-filter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+    padding: 0.1rem 0;
+  }
+  .adm-class-filter .tch-chip {
+    width: 100%;
+    min-height: 44px !important;
+    justify-content: space-between;
+    padding: 0.5rem 0.9rem !important;
+    font-size: 0.88rem !important;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .adm-class-filter .tch-chip-count {
+    margin-left: auto;
+  }
+
+  /* Page-level class filters (Users, Storage, Doubts) use the same one-per-row
+     layout so the three options never get squeezed into a centred cluster. */
+  .adm-class-chips {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem !important;
+    padding: 0.1rem 0;
+  }
+  .adm-class-chips .tch-chip {
+    width: 100%;
+    min-height: 42px !important;
+    justify-content: flex-start;
+    padding: 0.45rem 0.9rem !important;
+    font-size: 0.86rem !important;
+    text-align: left;
+  }
+
+  .adm-stats-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .adm-form-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-modal {
+    padding: 0.75rem;
+    align-items: flex-start;
+  }
+  .adm-modal-card,
+  .adm-modal-card--md,
+  .adm-modal-card--sm {
+    max-width: 100%;
+    padding: 1rem;
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: 12px;
+  }
+  .adm-modal-actions .btn {
+    min-height: 44px;
+  }
+
+  .adm-label-long {
+    display: none;
+  }
+  .adm-label-short {
+    display: inline;
+  }
+
+  .adm-modal--pdf {
+    padding: 0;
+  }
+  .adm-pdf-card {
+    height: 100dvh;
+    max-height: 100dvh;
+    max-width: 100%;
+    border-radius: 0;
+    padding: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .adm-edit-grid,
+  .adm-edit-grid--wide,
+  .adm-edit-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .adm-form-actions {
+    width: 100%;
+  }
+  .adm-form-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .adm-doubt-actions--end {
+    width: 100%;
+  }
+  .adm-doubt-actions--end .btn,
+  .adm-doubt-actions--spread .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 425px) {
+  .adm-module-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 0.4rem;
+  }
+  .adm-module-nav .tch-chip {
+    width: 100%;
+    min-height: 44px !important;
+    padding: 0.4rem 0.5rem !important;
+    font-size: 0.82rem !important;
+    text-align: center;
+  }
+
+  .adm-toolbar .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  /* At 320px the 2×2 module grid is too cramped — give every link its own row. */
+  .adm-module-nav {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 0.45rem;
+  }
+  .adm-module-nav .tch-chip {
+    min-height: 46px !important;
+    justify-content: flex-start;
+    padding: 0.55rem 0.8rem !important;
+    font-size: 0.86rem !important;
+    text-align: left;
+  }
+
+  .adm-shell .btn {
+    font-size: 0.84rem;
+    padding-inline: 0.8rem;
+  }
+  .adm-shell .btn.small {
+    min-height: 38px;
+    padding-inline: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .adm-shell .tch-table .btn {
+    min-height: 34px;
+    padding-inline: 0.55rem;
+    font-size: 0.76rem;
+  }
+  .adm-quick-switch {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .adm-toolbar-group {
+    gap: 0.45rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .adm-shell .tch-title {
+    font-size: clamp(1.35rem, 7.2vw, 1.55rem);
+  }
+  .adm-shell .tch-subline {
+    font-size: 0.84rem;
+  }
+
+  .adm-modal-actions {
+    flex-direction: column;
+  }
+  .adm-modal-actions .btn {
+    width: 100%;
+  }
+
+  .adm-form-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .adm-doubt-actions--end .btn {
+    flex: 1 1 100%;
+  }
+
+  .adm-bulk-actions {
+    width: 100%;
+  }
+  .adm-bulk-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .adm-pdf-head .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 320px) {
+  .adm-stats-3 {
+    grid-template-columns: 1fr;
+  }
+  .adm-stats-2 {
+    grid-template-columns: 1fr;
+  }
+}

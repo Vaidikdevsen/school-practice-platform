@@ -1,0 +1,69 @@
+/*
+ * One place for "fit every screen". Loaded last, so it wins over older rules.
+ *
+ * 1. SCALE BY RATIO, NOT PIXELS. Nearly every size in the app is written in rem, and 1rem is the root font size.
+ *    Making the root size fluid (it grows smoothly with the screen width) scales text, buttons, gaps and cards
+ *    together, so a 10 inch tablet, a 13 inch laptop and a 16 inch laptop all keep the same proportions.
+ *    Width 360px (phone) -> 14px, 1024px -> 16.6px, 1366px -> 18px, 1920px (big monitor) -> 20px.
+ * 2. Containers that were fixed in pixels are now in rem, so they grow with the same ratio.
+ * 3. Phone-only rules (touch screens) sit under (hover: none) / (pointer: coarse) / (max-width), never on desktop.
+ */
+
+html {
+  font-size: clamp(14px, 12px + 0.45vw, 20px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { font-size: 1rem; }
+
+/* Content widths follow the same ratio (1040px was 65rem at the old 16px). */
+.main, .wrap { max-width: 65rem; }
+
+/* Nothing may push the page sideways; media never overflows its box. */
+html, body { overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+/* Effect canvases are deliberately wider than the card they sit on (the glow bleeds past the edge) and are drawn pixel for pixel,
+   so squeezing them to the card width shifts the sparkle and the running light. Leave their size alone. */
+.star-border__light, .prompt-bar__sparks { max-width: none; }
+table { max-width: 100%; }
+.main > * { min-width: 0; }
+
+/* Notches and the home bar on modern phones (the viewport is set to cover the whole screen). */
+.topbar { padding-top: env(safe-area-inset-top); }
+.main { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+
+/* ---------- Touch screens (phones and tablets): no hover, easy taps ---------- */
+@media (hover: none), (pointer: coarse) {
+  html { -webkit-tap-highlight-color: transparent; }
+  /* No 300ms tap delay and no accidental double-tap zoom on buttons and links. */
+  a, button, summary, label, select, [role="button"], [role="menuitem"], input, textarea { touch-action: manipulation; }
+  /* A finger needs about 44px. */
+  button, .btn, .chip-btn, [role="menuitem"], select, .menu a { min-height: 44px; }
+  /* A tap leaves :hover stuck on until the next tap, so lift and glow effects are switched off on touch. */
+  *:hover { transform: none !important; filter: none !important; }
+  .offer-frame:hover, .offer:hover, .pf-cell:hover, .orb:hover, .lb-row:hover, .btn:hover { transform: none !important; box-shadow: none; }
+}
+
+/* ---------- Phones only ---------- */
+@media (max-width: 700px) {
+  /* iOS zooms the page when an input smaller than 16px is focused. Stop that. */
+  input, select, textarea { font-size: 16px; }
+  /* Decorative background drawings only cost battery on a phone. */
+  .bg-doodles, .doodles { display: none; }
+  /* Tighter page padding so cards use the width. */
+  .main { padding-left: 0.85rem; padding-right: 0.85rem; }
+  /* Long words and URLs wrap instead of stretching a card. */
+  .main, .card { overflow-wrap: anywhere; }
+  /* Wide data tables scroll inside their own box. */
+  .table-wrap, .tch-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Small laptops and tablets in landscape: slightly tighter so nothing wraps awkwardly. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .main { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+
+/* Keep motion out of the way for people who ask for it. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

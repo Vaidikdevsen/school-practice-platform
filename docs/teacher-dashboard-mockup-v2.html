@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoardPrep teacher dashboard: v2 bento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#ece6d9;--paper:#f8f4ec;--ink:#17130f;--ink2:#4a4239;--mute:#6b6359;
+  --tomato:#e2562b;--sage:#cbd9b4;--butter:#f2d98c;--sky:#cfdcee;--line:#d9d1c0;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:14px}
+.shell{display:grid;grid-template-columns:88px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0}
+.mark{width:48px;height:48px;border-radius:16px;background:var(--ink);color:var(--canvas);display:grid;place-items:center;font-family:var(--serif);font-size:24px;margin-bottom:18px}
+.rail a{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--ink2)}
+.rail a:hover{background:var(--paper)}
+.rail a[aria-current]{background:var(--tomato);color:var(--ink)}
+.rail .sp{flex:1}
+main{padding:28px 40px 120px 8px;max-width:1240px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.crumb{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.crumb i{width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.acts{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);font:500 14px var(--sans);background:transparent;color:var(--ink);cursor:pointer}
+.pill:hover{background:var(--ink);color:var(--canvas)}
+.me{width:44px;height:44px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.98;letter-spacing:-.035em;margin:0 0 14px}
+h1 em{font-style:italic;color:var(--tomato)}
+.lede{font-size:18px;color:var(--ink2);max-width:52ch;margin:0 0 30px}
+.seg{display:inline-flex;gap:6px;padding:6px;background:var(--paper);border-radius:999px;flex-wrap:wrap;margin-bottom:26px}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:500 14px var(--sans);color:var(--ink2);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.seg button span{font-size:12px;color:var(--mute)}
+.seg button:hover{background:var(--canvas)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--canvas)}
+.seg button[aria-pressed="true"] span{color:#c9c0b0}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.t{border-radius:28px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.t .k{font-size:13px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:8px;opacity:.85}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,92px);line-height:1;letter-spacing:-.04em;margin:14px 0 6px;font-variant-numeric:lining-nums}
+.small{font-size:14px}
+.hero{grid-column:span 5;grid-row:span 2;background:var(--ink);color:var(--canvas);min-height:420px}
+.hero .big{font-size:clamp(80px,9vw,140px);color:var(--canvas)}
+.hero .big sup{font-size:.35em;vertical-align:top;margin-left:4px;color:var(--tomato)}
+.hero svg.chart{width:100%;height:120px;margin-top:auto;stroke:none}
+.chip{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:#2a241d;color:var(--sage)}
+.stu{grid-column:span 3;background:var(--sage)}
+.act{grid-column:span 4;background:var(--butter)}
+.dbt{grid-column:span 3;background:var(--paper)}
+.att{grid-column:span 4;background:var(--tomato);color:var(--ink)}
+.att h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:14px 0 8px;letter-spacing:-.02em}
+.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--canvas);font:500 15px var(--sans)}
+.btn:hover{background:#000}
+.dots{display:flex;margin-top:auto}
+.dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--sage);margin-left:-8px;display:block}
+.dots i:first-child{margin-left:0}
+.ring{margin-top:auto;display:flex;align-items:center;gap:14px}
+.ring svg{width:64px;height:64px;stroke-width:7}
+.ok{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sage);margin-top:auto}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;margin:64px 0 6px}
+.sub2{margin:0 0 22px;color:var(--ink2)}
+.tools{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.tool{border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:210px;background:var(--paper);transition:transform .2s}
+.tool:hover{transform:translateY(-4px)}
+.tool .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--canvas)}
+.tool h3{margin:auto 0 0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.tool p{margin:0;color:var(--ink2);font-size:14px}
+.tool .arr{position:absolute;right:22px;top:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.tool{position:relative}
+.w6{grid-column:span 6}.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}.w7{grid-column:span 7}
+.dark{background:var(--ink);color:var(--canvas)}.dark p{color:#cfc6b5}.dark .ic{background:#2a241d}
+.sk{background:var(--sky)}.sg{background:var(--sage)}.bt{background:var(--butter)}
+.sk .ic,.sg .ic,.bt .ic{background:rgba(255,255,255,.55)}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--paper);border-radius:28px;padding:28px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 18px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.panel h3 a{font:500 14px var(--sans);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.m{display:grid;grid-template-columns:140px 1fr 48px;gap:14px;align-items:center;margin:14px 0;font-size:15px}
+.trk{height:18px;border-radius:999px;background:var(--canvas);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:999px}
+.m b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ch{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1.5px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch .n{font-family:var(--serif);font-size:34px;width:56px;letter-spacing:-.03em}
+.ch .tt{flex:1;font-weight:500}
+.ch .tt span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.fab{position:fixed;right:28px;bottom:28px;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--canvas);font:500 16px var(--sans);box-shadow:0 18px 36px -14px rgba(23,19,15,.55)}
+.fab svg{color:var(--tomato)}
+@media (max-width:980px){.shell{grid-template-columns:1fr}.rail{display:none}main{padding:20px}.hero,.stu,.act,.dbt,.att,.w6,.w3,.w4,.w5,.w7,.cols>*{grid-column:span 12}.hero{min-height:360px}.m{grid-template-columns:1fr 48px}.m .trk{grid-column:1/-1;order:3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" aria-label="Main">
+  <div class="mark">B</div>
+  <a href="#" aria-current="page" aria-label="Dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></a>
+  <a href="#" aria-label="Classes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></a>
+  <a href="#" aria-label="Content"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></a>
+  <a href="#" aria-label="Reports"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+  <div class="sp"></div>
+  <a href="#" aria-label="Switch theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></a>
+</nav>
+
+<main>
+  <div class="bar">
+    <div class="crumb"><i></i>Teacher dashboard · Mathematics</div>
+    <div class="acts"><a class="pill" href="#">Student view</a><a class="pill" href="#">Admin panel</a><div class="me" aria-label="Signed in as bhargow">B</div></div>
+  </div>
+
+  <h1>Good morning,<br><em>bhargow.</em></h1>
+  <p class="lede">183 students, 5 classes. Integrals in 12-C is the one thing worth your attention today.</p>
+
+  <div class="seg" role="group" aria-label="Choose a class">
+    <button aria-pressed="true">All classes <span>183</span></button>
+    <button aria-pressed="false">10-A <span>38</span></button>
+    <button aria-pressed="false">10-B <span>41</span></button>
+    <button aria-pressed="false">10-C <span>36</span></button>
+    <button aria-pressed="false">12-A <span>35</span></button>
+    <button aria-pressed="false">12-C <span>33</span></button>
+  </div>
+
+  <section class="bento" aria-label="Class summary">
+    <article class="t hero">
+      <span class="k">Class average</span>
+      <div class="big">64<sup>%</sup></div>
+      <span class="chip">Steady across recent mocks</span>
+      <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Average score over the last 8 mocks, flat around 64 percent">
+        <path d="M0 80 C40 70 60 50 100 58 S170 85 210 62 S290 40 330 52 S380 44 400 40 L400 120 L0 120Z" fill="#2a241d"/>
+        <path d="M0 80 C40 70 60 50 100 58 S170 85 210 62 S290 40 330 52 S380 44 400 40" fill="none" stroke="#e2562b" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="400" cy="40" r="6" fill="#e2562b"/>
+      </svg>
+    </article>
+    <article class="t stu"><span class="k">Students</span><div class="big">183</div><span class="small">Across 5 classes</span>
+      <div class="dots" aria-hidden="true"><i style="background:#17130f"></i><i style="background:#e2562b"></i><i style="background:#f2d98c"></i><i style="background:#cfdcee"></i><i style="background:#f8f4ec"></i></div></article>
+    <article class="t act"><span class="k">Active this week</span><div class="big">129</div><span class="small">70% of students are practising</span>
+      <div class="ring"><svg viewBox="0 0 36 36" role="img" aria-label="70 percent"><circle cx="18" cy="18" r="14" stroke="#17130f" stroke-opacity=".15"/><circle cx="18" cy="18" r="14" stroke="#17130f" stroke-dasharray="61.6 88" transform="rotate(-90 18 18)"/></svg><span class="small">Up 6 from last week</span></div></article>
+    <article class="t dbt"><span class="k">Open doubts</span><div class="big">0</div><span class="small">All answered</span>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></article>
+    <article class="t att"><span class="k">Needs attention</span><h3>Integrals is slipping in 12-C</h3><span class="small">14 of 33 students are struggling with this chapter.</span>
+      <a class="btn" href="#" style="margin-top:22px">Upload revision sheet <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  </section>
+
+  <h2>What do you want to do?</h2>
+  <p class="sub2">Your classroom tools, newest first.</p>
+  <section class="tools">
+    <a class="tool dark w6" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Upload mock tests</h3><p>Publish timed MCQ and AI-evaluated papers for Class 10 or 12.</p></a>
+    <a class="tool sk w3" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Revision sheets</h3><p>Add chapter PDFs and videos.</p></a>
+    <a class="tool sg w3" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Student doubts</h3><p>Nothing waiting for you.</p></a>
+    <a class="tool w4" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4l12 5V5zM16 9a4 4 0 0 1 0 6"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Announcements</h3><p>Exam reminders and tips.</p></a>
+    <a class="tool bt w4" href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Question of the day</h3><p>Schedule 5 days ahead.</p></a>
+    <a class="tool w4" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Content requests</h3><p>Ask admin for books.</p></a>
+    <a class="tool w6" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Class reports</h3><p>Completion by class.</p></a>
+    <a class="tool w6" href="#" style="background:var(--tomato)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h3>Ask AI assistant</h3><p style="color:var(--ink)">Questions, test ideas, help.</p></a>
+  </section>
+
+  <div class="cols">
+    <section class="panel" style="grid-column:span 6">
+      <h3>Completion this week <a href="#">Full report</a></h3>
+      <div class="m"><span>Question of the day</span><div class="trk"><i style="width:65%;background:#17130f"></i></div><b>65%</b></div>
+      <div class="m"><span>PYQ practice</span><div class="trk"><i style="width:60%;background:#17130f"></i></div><b>60%</b></div>
+      <div class="m"><span>Latest mock</span><div class="trk"><i style="width:54%;background:#17130f"></i></div><b>54%</b></div>
+      <div class="m"><span>Revision sheet</span><div class="trk"><i style="width:48%;background:#e2562b"></i></div><b>48%</b></div>
+    </section>
+    <section class="panel" style="grid-column:span 6">
+      <h3>Chapters to revisit <a href="#">Upload PDF</a></h3>
+      <div class="ch"><span class="n">17</span><span class="tt">Quadratic equations<span>Class 10-B</span></span></div>
+      <div class="ch"><span class="n">14</span><span class="tt">Integrals<span>Class 12-C</span></span></div>
+      <div class="ch"><span class="n">11</span><span class="tt">Polynomials<span>Class 10-C</span></span></div>
+      <div class="ch"><span class="n">9</span><span class="tt">Trigonometry<span>Class 10-A</span></span></div>
+      <div class="ch"><span class="n">7</span><span class="tt">Matrices<span>Class 12-A</span></span></div>
+    </section>
+  </div>
+</main>
+</div>
+<a class="fab" href="#"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask AI</a>
+</body>
+</html>

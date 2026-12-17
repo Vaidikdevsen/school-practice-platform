@@ -1,0 +1,46 @@
+/* Floating Ask AI button, its panel, and the "Ask AI about this" chip (components/AskAiDock.tsx). */
+
+.ask-dock { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
+@media (max-width: 800px) { .ask-dock { bottom: calc(5.2rem + env(safe-area-inset-bottom)); } } /* above the bottom tab bar */
+
+.ask-fab {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; min-width: 52px; padding: 0 1.1rem 0 0.95rem; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700;
+  color: var(--on-accent, #fff); background: var(--yellow); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--navy-deep) 65%, transparent);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ask-fab:hover { transform: translateY(-2px); }
+.ask-fab:active { transform: scale(0.96); }
+.ask-fab:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+@media (max-width: 420px) { .ask-fab { padding: 0; justify-content: center; } .ask-label { display: none; } }
+
+/* the big chat panel: a centred window on a computer, a full-screen sheet on a phone */
+.ask-scrim { position: fixed; inset: 0; z-index: 80; background: color-mix(in srgb, #000 55%, transparent); }
+.ask-sheet {
+  position: fixed; z-index: 90; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 2rem)); height: min(680px, calc(100dvh - 2rem));
+  display: flex; flex-direction: column; overflow: hidden; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: 0 30px 70px -20px color-mix(in srgb, #000 75%, transparent); animation: ask-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.05) backwards;
+}
+@media (max-width: 700px) { .ask-sheet { inset: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; padding-top: env(safe-area-inset-top); } }
+@keyframes ask-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+.ask-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--line); background: var(--yellow); color: var(--on-accent, #fff); }
+.ask-head strong { display: block; font-size: 1.15rem; }
+.ask-head small { opacity: 0.85; }
+.ask-head-actions { display: flex; align-items: center; gap: 0.6rem; }
+.ask-full { min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.4rem; color: inherit; font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; }
+.ask-close { width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.8rem; line-height: 1; color: inherit; background: color-mix(in srgb, #000 18%, transparent); }
+.ask-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; padding: 1rem; }
+.ask-empty { margin: auto 0; text-align: center; font-size: 1rem; }
+.ask-compose { display: grid; gap: 0.5rem; padding: 0.8rem 1rem calc(0.9rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.ask-text { width: 100%; min-height: 76px; resize: none; font-size: 1rem; }
+.ask-note { margin: 0; font-size: 0.82rem; }
+.ask-row { display: flex; gap: 0.5rem; justify-content: flex-end; }
+.ask-row .btn { min-height: 48px; padding-inline: 1.3rem; }
+@media (prefers-reduced-motion: reduce) { .ask-sheet { animation: none; } }
+
+.ask-chip {
+  position: fixed; z-index: 70; transform: translate(-50%, -100%); min-height: 40px; padding: 0 0.95rem; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 700;
+  color: var(--on-accent, #fff); background: var(--yellow); box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--navy-deep) 70%, transparent);
+}
+.ask-chip:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .ask-fab { transition: none; } }

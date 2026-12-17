@@ -1,0 +1,431 @@
+/* Folder row with a sliding rail (components/FolderRail.tsx) and the cheat sheet shelf (components/SheetShelf.tsx). */
+
+.fr-hint { margin: 0 0 0.9rem; }
+.fr-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.1rem 0.9rem; justify-items: center; }
+
+/* the folder: a back with a tab, a sheet of paper peeking out, and a front that tilts open */
+.fr-folder { position: relative; width: 100%; max-width: 190px; height: 128px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; perspective: 600px; -webkit-tap-highlight-color: transparent; }
+.fr-back { position: absolute; inset: 14px 0 0; border-radius: 6px 14px 14px 14px; background: var(--caramel); }
+.fr-tab { position: absolute; left: 0; top: -12px; width: 44%; height: 16px; border-radius: 9px 12px 0 0; background: var(--caramel); }
+.fr-sheet { position: absolute; left: 10%; right: 10%; top: 26px; bottom: 26px; border-radius: 6px; background: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--coffee) 18%, transparent); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fr-front { position: absolute; inset: 40px 0 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 0.6rem 0.8rem; border-radius: 12px 14px 14px 14px; text-align: left; color: var(--on-accent, #fff); background: linear-gradient(180deg, color-mix(in srgb, var(--yellow) 88%, #fff), var(--yellow)); transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fr-front strong { font-size: 1.05rem; line-height: 1.1; }
+.fr-front small { font-size: 0.78rem; opacity: 0.85; }
+.fr-folder.open .fr-sheet { transform: translateY(-16px); }
+.fr-folder.open .fr-front { transform: rotateX(-16deg); }
+.fr-folder:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; border-radius: 14px; }
+
+/* the slider that opens below the folders */
+.fr-railwrap { margin-top: 1rem; padding: 0.8rem 0 0.2rem; border-top: 1px solid var(--line); }
+.fr-railhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.fr-arrows { display: none; gap: 0.4rem; }
+@media (hover: hover) and (min-width: 700px) { .fr-arrows { display: inline-flex; } }
+.fr-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.fr-rail { list-style: none; margin: 0; padding: 0.2rem 0.2rem 0.8rem; display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.fr-rail > li { flex: none; scroll-snap-align: start; }
+.fr-chip { display: grid; gap: 2px; min-width: 150px; max-width: 230px; min-height: 56px; padding: 0.65rem 1rem; text-align: left; font: inherit; cursor: pointer; color: var(--coffee-deep, #2b211b); background: var(--paper); border: 1px solid color-mix(in srgb, var(--coffee, #3a3029) 25%, transparent); border-radius: 999px; }
+.fr-chip small { font-size: 0.78rem; opacity: 0.75; }
+.fr-chip.on { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.fr-chip.muted-chip { opacity: 0.65; }
+
+/* cheat sheet shelf: subject tabs and a row of note cards with a folded corner */
+.shelf-tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.2rem 0 0.6rem; scrollbar-width: thin; }
+.shelf-tab { flex: none; min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; font: inherit; cursor: pointer; color: var(--ink); background: transparent; border: 1px solid var(--line); }
+.shelf-tab.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-accent, #fff); font-weight: 700; }
+.shelf-rail { list-style: none; margin: 0; padding: 0.4rem 0.2rem 1rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.shelf-rail > li { flex: none; scroll-snap-align: start; }
+.note-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 210px; min-height: 154px; padding: 1.1rem 1rem 0.9rem; text-align: left; font: inherit; cursor: pointer; color: var(--coffee-deep, #2b211b); background: var(--paper); border: 1px solid color-mix(in srgb, var(--coffee, #3a3029) 22%, transparent); border-radius: 10px 22px 10px 10px; border-top: 6px solid var(--sage); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.note-card:hover { transform: translateY(-3px); }
+.note-card.active { border-top-color: var(--yellow); outline: 2.5px solid var(--yellow); outline-offset: 2px; box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--yellow) 45%, transparent); }
+.note-card::after { content: ""; position: absolute; right: 0; top: -6px; width: 28px; height: 28px; border-radius: 0 22px 0 8px; background: linear-gradient(225deg, var(--bg) 50%, color-mix(in srgb, var(--coffee, #3a3029) 14%, var(--paper)) 50%); }
+.note-card strong { font-size: 1.02rem; line-height: 1.25; }
+.note-card small { font-size: 0.78rem; opacity: 0.78; line-height: 1.35; display: inline-block; margin-top: 0.25rem; }
+.note-card .note-go { margin-top: 0.7rem; font-size: 0.82rem; font-weight: 700; color: var(--yellow); }
+.note-card.video { border-top-color: var(--yellow); }
+.note-card.empty { cursor: default; border-style: dashed; opacity: 0.8; }
+
+/* ---------- Interactive Chapter Revision Sheet Viewer ---------- */
+.rev-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
+  padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem);
+  border-radius: 18px;
+}
+
+.rev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.rev-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.rev-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--yellow) 22%, transparent);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--yellow) 52%, transparent);
+}
+
+.rev-badge.sage {
+  background: color-mix(in srgb, var(--sage) 26%, transparent);
+  border-color: color-mix(in srgb, var(--sage) 55%, transparent);
+}
+
+.rev-title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.rev-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--sand-tone);
+  font-weight: 600;
+}
+:root[data-theme="light"] .rev-sub {
+  color: var(--coffee);
+}
+
+.rev-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.rev-overview {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Sub-navigation tabs inside the revision sheet */
+.rev-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.rev-tab {
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid var(--line);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.rev-tab:hover {
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.rev-tab.on {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--on-accent, #000);
+  font-weight: 800;
+}
+
+.rev-sec-title {
+  font-size: 1.12rem;
+  margin: 0.3rem 0 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.rev-sec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--yellow);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* Formula & Law Cards Grid */
+.rev-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rev-formula-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--navy-deep) 52%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--yellow) 34%, transparent);
+  border-left: 4px solid var(--yellow);
+}
+:root[data-theme="light"] .rev-formula-card {
+  background: color-mix(in srgb, var(--paper) 88%, var(--latte));
+  border-color: color-mix(in srgb, var(--coffee) 22%, transparent);
+  border-left: 4px solid var(--yellow);
+}
+
+.rev-formula-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.rev-formula-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sand-tone);
+}
+:root[data-theme="light"] .rev-formula-label {
+  color: var(--yellow);
+}
+
+.rev-formula-expr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 11%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--yellow) 28%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.rev-formula-note {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Quick-Reference Comparison Table */
+.rev-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--navy-deep) 40%, var(--surface));
+}
+:root[data-theme="light"] .rev-table-wrap {
+  background: var(--paper);
+}
+
+.rev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rev-table th,
+.rev-table td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.rev-table th {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sand-tone);
+  background: color-mix(in srgb, var(--yellow) 14%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--yellow) 45%, transparent);
+}
+:root[data-theme="light"] .rev-table th {
+  color: var(--coffee-deep);
+}
+
+.rev-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Key Concepts & Must-Know Points */
+.rev-concepts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rev-concept-card {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--blue) 26%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--sage) 36%, transparent);
+}
+:root[data-theme="light"] .rev-concept-card {
+  background: color-mix(in srgb, var(--sage) 14%, var(--paper));
+}
+
+.rev-concept-card strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.rev-concept-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Important Questions & Solved PYQs */
+.rev-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rev-q-card {
+  padding: 1.05rem 1.2rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--navy-deep) 45%, var(--surface));
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+:root[data-theme="light"] .rev-q-card {
+  background: var(--paper);
+}
+
+.rev-q-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.rev-q-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.rev-q-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--on-accent, #000);
+}
+
+.rev-q-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.rev-q-marks {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sand-tone);
+}
+:root[data-theme="light"] .rev-q-marks {
+  color: var(--yellow);
+}
+
+.rev-q-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.rev-q-sol {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sage) 16%, var(--bg));
+  border-left: 3px solid var(--sage);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.rev-q-sol strong {
+  color: var(--ink);
+}
+
+.rev-q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Common Exam Pitfall / Watch-out Banner */
+.rev-watchout {
+  padding: 0.95rem 1.15rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--orange) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--orange) 48%, transparent);
+  border-left: 4px solid var(--orange);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.rev-watchout strong {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) { .fr-sheet, .fr-front, .note-card { transition: none; } }

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440">
+  <g fill="none" stroke="#E9BC8D" stroke-opacity=".12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(26 30) rotate(-8)">
+      <path d="M2 6h16q4 0 4 4v22q0-3-4-3H2zM42 6H26q-4 0-4 4v22q0-3 4-3h16z"/>
+    </g>
+    <g transform="translate(250 36)">
+      <ellipse cx="22" cy="22" rx="22" ry="8"/>
+      <ellipse cx="22" cy="22" rx="22" ry="8" transform="rotate(60 22 22)"/>
+      <ellipse cx="22" cy="22" rx="22" ry="8" transform="rotate(120 22 22)"/>
+      <circle cx="22" cy="22" r="3"/>
+    </g>
+    <g transform="translate(360 150) rotate(10)">
+      <path d="M16 30a14 14 0 1 1 14 0v8H16zM18 44h10M20 50h6M23 4V0M6 12l-3-3M40 12l3-3"/>
+    </g>
+    <g transform="translate(70 170) rotate(40)">
+      <path d="M0 8h40l8 6-8 6H0zM34 8v12M0 8v12"/>
+    </g>
+    <g transform="translate(200 190) rotate(-14)">
+      <path d="M0 40V0l40 40zM8 32V16M8 32h16M14 32v-4M20 32v-4"/>
+    </g>
+    <g transform="translate(30 300)">
+      <path d="M12 0v16L0 40a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L24 16V0M8 0h20M6 30h24"/>
+    </g>
+    <g transform="translate(150 320)">
+      <path d="M10 0v20M0 10h20"/>
+    </g>
+    <g transform="translate(220 330)">
+      <path d="M0 4h26M0 16h26"/>
+    </g>
+    <g transform="translate(290 310) rotate(12)">
+      <path d="M0 14h26"/>
+      <circle cx="13" cy="4" r="2"/>
+      <circle cx="13" cy="24" r="2"/>
+    </g>
+    <g transform="translate(120 60)">
+      <path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/>
+    </g>
+    <g transform="translate(380 300)">
+      <path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/>
+    </g>
+    <path d="M310 100q10-14 20 0t20 0t20 0"/>
+    <g transform="translate(120 390)">
+      <path d="M0 0v28h40M6 22l10-10 8 6 14-16"/>
+    </g>
+  </g>
+</svg>

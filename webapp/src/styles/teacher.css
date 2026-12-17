@@ -1,0 +1,1407 @@
+@import "./student-dashboard.css";
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* Teacher dashboard polish: cheerful student-dashboard vibes and responsive layouts across Mobile, Tablet, and PC.
+   Uses the app tokens (--yellow, --sage, --sand-tone, --cream, --coffee, --emerald, --blue, --copper, etc.)
+   so dark and light themes both shine across all device viewports.
+   Core Principle: If any element cannot be shown or is getting too small, it wraps cleanly to the NEXT LINE. */
+
+/* ==========================================================================
+   1. BASE SHELL & CONTAINER RESPONSIVENESS
+   ========================================================================== */
+
+.tch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .tch {
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tch {
+    gap: 0.9rem;
+  }
+}
+
+.tch-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .tch-content {
+    gap: 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   2. TOP BANNER & SWITCHER PILL (WRAPS TO NEXT LINE IF NARROW)
+   ========================================================================== */
+
+.tch-banner-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--sand-tone) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--yellow) 35%, transparent);
+  box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--navy-deep) 40%, transparent);
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.tch-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tch-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 25%, transparent);
+}
+
+.tch-switch-btn {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--yellow);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--yellow) 10%, transparent);
+  transition: background 0.18s, color 0.18s;
+  flex: none;
+}
+
+.tch-switch-btn:hover {
+  text-decoration: none;
+  background: var(--yellow);
+  color: var(--on-emerald, #000);
+}
+
+@media (max-width: 640px) {
+  .tch-banner-note {
+    border-radius: 12px;
+    padding: 0.6rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    text-align: left;
+  }
+  .tch-switch-btn {
+    align-self: flex-start;
+    padding: 0.25rem 0.65rem;
+  }
+}
+
+/* ==========================================================================
+   3. BACK NAVIGATION
+   ========================================================================== */
+
+.tch-back-wrap {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tch-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  border: 1px solid var(--line);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  flex-wrap: wrap;
+}
+
+.tch-back:hover {
+  text-decoration: none;
+  transform: translateX(-3px);
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 16%, var(--surface));
+}
+
+@media (max-width: 480px) {
+  .tch-back {
+    min-height: 38px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ==========================================================================
+   4. TEACHER HEADER & STAT ORBS (WRAPS TO NEXT LINE IF GETTING TOO SMALL)
+   ========================================================================== */
+
+.tch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 0;
+}
+
+.tch-head-text {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.tch-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.tch-subline {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.tch-orbs {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-self: flex-end;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .tch-head {
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .tch-orbs {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .tch-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .tch-head-text {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .tch-orbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    width: 100%;
+    padding-top: 0.2rem;
+  }
+}
+
+/* ==========================================================================
+   5. CLASS SELECTOR CHIPS: WRAPS TO NEXT LINE IF CANT BE SHOWN ON ONE LINE
+   ========================================================================== */
+
+.tch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 4px 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tch-chip {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.35rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, var(--surface));
+  border: 1px solid var(--line);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.tch-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--yellow) 65%, transparent);
+  background: color-mix(in srgb, var(--yellow) 14%, var(--surface));
+}
+
+.tch-chip[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--on-emerald, #000);
+  border-color: var(--yellow);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--yellow) 65%, transparent);
+}
+
+.tch-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: inherit;
+  flex: none;
+}
+
+.tch-chip[aria-pressed="true"] .tch-chip-count {
+  background: color-mix(in srgb, var(--navy-deep) 22%, transparent);
+  color: var(--on-emerald, #000);
+}
+
+.tch-chip:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Mobile: Clean wrapping so all classes (10-A, 10-B, 10-C, 12-A, 12-C) are always fully visible */
+@media (max-width: 680px) {
+  .tch-chips {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 2px 0;
+    margin: 0;
+    overflow: visible;
+  }
+  .tch-chip {
+    min-height: 38px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.84rem;
+  }
+  .tch-chip-count {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .tch-chips {
+    gap: 0.35rem;
+  }
+  .tch-chip {
+    min-height: 36px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   6. QUICK STATS CARDS: RESPONSIVE GRID (WRAPS TO NEXT LINE AS NEEDED)
+   ========================================================================== */
+
+.tch-sec {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.15rem auto 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .tch-sec {
+    margin-top: 0.85rem;
+  }
+}
+
+.tch-sec-head {
+  text-align: center;
+  margin-bottom: 0.95rem;
+}
+
+.tch-sec-head h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.tch-sec-head p {
+  margin: 0.28rem auto 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 52ch;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .tch-sec-head {
+    text-align: left;
+    margin-bottom: 0.75rem;
+  }
+  .tch-sec-head p {
+    margin: 0.2rem 0 0;
+  }
+}
+
+.tch-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tch-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  padding: 1.2rem 1rem;
+  min-height: 142px;
+  border-radius: 14px;
+  position: relative;
+  box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.25s;
+}
+
+.tch-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent, var(--yellow));
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--accent, var(--yellow)) 32%, transparent);
+}
+
+.tch-stat:hover .doodle {
+  transform: scale(1.08) rotate(4deg);
+  opacity: 0.32;
+}
+
+.tch-stat-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  margin-bottom: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, var(--yellow));
+  background: color-mix(in srgb, var(--accent, var(--yellow)) 16%, var(--bg));
+  flex: none;
+}
+
+.tch-stat:hover .tch-stat-ico {
+  animation: icon-pop 0.55s ease;
+}
+
+.tch-stat-num {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.tch-stat-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tch-stat-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 900px) {
+  .tch-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+}
+
+/* Mobile: Compact 2x2 grid */
+@media (max-width: 540px) {
+  .tch-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .tch-stat {
+    padding: 0.9rem 0.65rem;
+    min-height: 114px;
+    border-radius: 12px;
+    gap: 0.15rem;
+  }
+  .tch-stat-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    margin-bottom: 0.1rem;
+  }
+  .tch-stat-num {
+    font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+  }
+  .tch-stat-label {
+    font-size: 0.82rem;
+  }
+  .tch-stat-sub {
+    font-size: 0.72rem;
+  }
+}
+
+/* Small phones (<= 320px): Show each stat on its own line */
+@media (max-width: 320px) {
+  .tch-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   7. CLASSROOM TOOLS GRID (PC: 4 cols, TABLET: 2 cols, MOBILE: 1 col WRAPPING)
+   ========================================================================== */
+
+.tch-offers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.75rem auto 0;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.offer.tch-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 0.7rem;
+  padding: 1.35rem 1.15rem 1.2rem;
+  min-height: 184px;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 4px 16px -8px color-mix(in srgb, var(--navy-deep) 60%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cream) 12%, transparent);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s, box-shadow 0.28s;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.offer.tch-offer:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent, var(--yellow)) 65%, transparent);
+  box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--accent, var(--yellow)) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cream) 20%, transparent);
+}
+
+.tch-offer-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, var(--yellow));
+  background: color-mix(in srgb, var(--accent, var(--yellow)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--yellow)) 26%, transparent);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, background 0.25s;
+  flex: none;
+}
+
+.offer.tch-offer:hover .tch-offer-ico {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent, var(--yellow)) 55%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--yellow)) 22%, var(--bg));
+}
+
+.offer.tch-offer:hover .doodle {
+  transform: scale(1.08) rotate(3deg);
+  opacity: 0.32;
+}
+
+.tch-offer-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.tch-offer-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: center;
+  max-width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.tch-offer-title-text {
+  display: inline-block;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.offer.tch-offer small {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  max-width: 25ch;
+  margin: 0.15rem auto 0;
+}
+
+.tch-card-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--yellow) 35%, transparent);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, color 0.2s, box-shadow 0.22s;
+  white-space: nowrap;
+}
+
+.tch-card-go svg {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.offer.tch-offer:hover .tch-card-go {
+  background: var(--yellow);
+  color: var(--on-emerald, #000);
+  transform: translateX(2px) scale(1.02);
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--yellow) 60%, transparent);
+}
+
+.offer.tch-offer:hover .tch-card-go svg {
+  transform: translateX(2px);
+}
+
+.tch-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.63rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--yellow), color-mix(in srgb, var(--yellow) 82%, var(--orange)));
+  color: var(--on-emerald, #000);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--yellow) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cream) 28%, transparent);
+  vertical-align: middle;
+  flex: none;
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+}
+
+.tch-new-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px currentColor;
+  display: inline-block;
+  flex: none;
+}
+
+/* Tablet Breakpoints (640px to 1024px) */
+@media (max-width: 1024px) and (min-width: 681px) {
+  .tch-offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+/* Mobile Breakpoint (< 680px): Responsive horizontal cards, elements wrap cleanly to next line if small */
+@media (max-width: 680px) {
+  .tch-offers {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .offer.tch-offer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    min-height: auto;
+    padding: 0.85rem 1rem;
+    gap: 0.75rem;
+    border-radius: 14px;
+  }
+  .tch-offer-ico {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    flex: none;
+  }
+  .tch-offer-body {
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    flex: 1 1 180px;
+    min-width: 0;
+    gap: 0.2rem;
+  }
+  .tch-offer-title {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    text-align: left;
+    margin: 0;
+    font-size: 0.98rem;
+  }
+  .offer.tch-offer small {
+    margin: 0;
+    max-width: 100%;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .tch-card-go {
+    margin-top: 0;
+    flex: none;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.78rem;
+    align-self: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .offer.tch-offer {
+    padding: 0.8rem 0.85rem;
+  }
+  .tch-card-go {
+    margin-left: auto;
+  }
+}
+
+/* ==========================================================================
+   8. INSIGHT PANELS & PROGRESS BARS
+   ========================================================================== */
+
+.tch-grid {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.35rem auto 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .tch-grid {
+    margin-top: 1rem;
+  }
+}
+
+.tch-panel {
+  height: 100%;
+  padding: 1.35rem 1.4rem 1.25rem;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 4px 16px -8px color-mix(in srgb, var(--navy-deep) 60%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cream) 12%, transparent);
+  transition: border-color 0.22s, box-shadow 0.25s;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .tch-panel {
+    padding: 1rem 0.95rem;
+    border-radius: 12px;
+  }
+}
+
+.tch-panel:hover {
+  border-color: color-mix(in srgb, var(--accent, var(--yellow)) 50%, transparent);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--accent, var(--yellow)) 25%, transparent), inset 0 1px 0 color-mix(in srgb, var(--cream) 18%, transparent);
+}
+
+.tch-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.05rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tch-mini-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+  text-decoration: none;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--yellow) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--yellow) 35%, transparent);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+  white-space: nowrap;
+  flex: none;
+}
+
+.tch-mini-link:hover {
+  text-decoration: none;
+  background: var(--yellow);
+  color: var(--on-emerald, #000);
+  transform: translateY(-1px);
+}
+
+.tch-panel .sd-topics .bar {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cream) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.tch-panel .sd-topics .bar > div {
+  border-radius: 999px;
+}
+
+.tch-panel .sd-list li {
+  padding: 0.55rem 0.5rem;
+  border-radius: 10px;
+  margin-bottom: 0.2rem;
+  transition: background 0.2s, transform 0.2s;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tch-panel .sd-list li:hover {
+  background: color-mix(in srgb, var(--cream) 6%, transparent);
+}
+
+.tch-panel .sd-flag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--navy-deep, #000);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   9. SUB-PAGE BLOCKS, ROWS, AND LIST ITEMS (WRAPS TO NEXT LINE)
+   ========================================================================== */
+
+.tch-sub-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .tch-sub-stack {
+    gap: 0.95rem;
+  }
+}
+
+.tch-block {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.35rem 1.5rem;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .tch-block {
+    padding: 1rem 0.85rem;
+    border-radius: 12px;
+  }
+}
+
+.tch-block-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .tch-block-head {
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+}
+
+.tch-block-head .offer-ico {
+  color: var(--accent, var(--yellow));
+  background: color-mix(in srgb, var(--accent, var(--yellow)) 16%, var(--bg));
+  flex: none;
+}
+
+.tch-block h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tch-lead {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.tch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tch-item,
+.tch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.tch-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.tch-row {
+  cursor: pointer;
+  min-height: 56px;
+}
+
+.tch-row:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tch-item small,
+.tch-row small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  margin-top: 0.2rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.tch-class {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--yellow) 40%, var(--line));
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
+  margin-left: 0.4rem;
+  white-space: nowrap;
+}
+
+.tch-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tch-actions .btn,
+.tch-item > .btn {
+  min-height: 40px;
+}
+
+/* Sub-page item stacked responsiveness on mobile devices */
+@media (max-width: 600px) {
+  .tch-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.85rem 0.85rem;
+    gap: 0.75rem;
+    border-radius: 12px;
+  }
+  .tch-actions {
+    justify-content: flex-end;
+    width: 100%;
+    gap: 0.4rem;
+  }
+  .tch-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .tch-item > .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   10. FORM INPUTS, SLOTS, AND GRIDS (AUTO-WRAPPING COLUMNS)
+   ========================================================================== */
+
+.tch-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  vertical-align: middle;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tch-tag.ok {
+  background: color-mix(in srgb, var(--sage) 32%, transparent);
+  border-color: color-mix(in srgb, var(--sage) 60%, transparent);
+}
+
+.tch-tag.mid {
+  background: color-mix(in srgb, var(--caramel, #c98e63) 28%, transparent);
+  border-color: color-mix(in srgb, var(--caramel, #c98e63) 55%, transparent);
+}
+
+.tch-tag.low {
+  background: color-mix(in srgb, var(--yellow) 26%, transparent);
+  border-color: color-mix(in srgb, var(--yellow) 55%, transparent);
+}
+
+.tch-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tch-answer {
+  margin: 0.35rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sage) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sage) 45%, transparent);
+  word-break: break-word;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tch-range {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.tch-slots {
+  display: grid;
+  gap: 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tch-slot {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .tch-slot {
+    padding: 0.75rem 0.85rem 0.85rem;
+    border-radius: 12px;
+  }
+}
+
+.tch-slot.ready {
+  border-color: color-mix(in srgb, var(--sage) 60%, transparent);
+}
+
+.tch-slot legend {
+  padding: 0 0.45rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tch-label {
+  display: block;
+  margin: 0.55rem 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+
+.tch-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--cream) 32%, transparent);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tch-input:focus-visible {
+  outline: none;
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 28%, transparent);
+}
+
+/* Responsive grid: shows in next line if element would drop below 240px */
+.tch-up,
+.tch-req {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 540px) {
+  .tch-up,
+  .tch-req {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.tch-upload-box {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--yellow) 45%, var(--line));
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .tch-upload-box {
+    padding: 0.85rem 0.75rem;
+  }
+}
+
+.tch-file {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.tch-send {
+  margin-top: 0.85rem;
+  min-height: 46px;
+  padding: 0 1.35rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .tch-send {
+    width: 100%;
+    margin-top: 0.65rem;
+  }
+}
+
+/* ==========================================================================
+   11. DATA TABLES WITH SAFE SCROLL & NO CLIPPING
+   ========================================================================== */
+
+.tch-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  margin: 0.5rem 0;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+}
+
+.tch-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tch-table th,
+.tch-table td {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.tch-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+  position: sticky;
+  top: 0;
+}
+
+.tch-table tbody tr:hover {
+  background: color-mix(in srgb, var(--cream) 5%, transparent);
+}
+
+.tch-table small {
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   12. QUESTION BUILDER RESPONSIVE ROWS & MCQ OPTIONS
+   ========================================================================== */
+
+.tch-mcq-opt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  box-sizing: border-box;
+}
+
+.tch-mcq-opt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.tch-mcq-opt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.tch-mcq-opt-input {
+  width: 100% !important;
+  font-size: 0.95rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.tch-mcq-opt-remove {
+  flex: none;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   13. MODALS AND OVERLAYS (WRAPS TO NEXT LINE IF SMALL)
+   ========================================================================== */
+
+.tch-modal-card {
+  width: min(680px, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border: 1px solid color-mix(in srgb, var(--yellow) 40%, transparent);
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .tch-modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.15rem 0.85rem !important;
+    border-radius: 14px;
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+.tch-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 540px) {
+  .tch-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* Notices and alert banners */
+.tch .notice {
+  margin-top: 1rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+
+/* Mobile full containment & fit guarantee */
+@media (max-width: 640px) {
+  .main {
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 7.5rem !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .tch-block {
+    padding: 0.95rem 0.75rem !important;
+  }
+  .tch-slot {
+    padding: 0.75rem 0.75rem !important;
+  }
+  .tch-chips {
+    gap: 0.35rem !important;
+  }
+  .tch-chip {
+    padding: 0.25rem 0.7rem !important;
+    font-size: 0.82rem !important;
+    min-height: 36px !important;
+  }
+}

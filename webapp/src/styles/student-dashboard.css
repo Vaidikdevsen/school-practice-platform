@@ -1,0 +1,77 @@
+/* Student dashboard (Study screen) polish. Everything is scoped to .sd so no other page changes. */
+.sd { gap: 1.5rem; }
+
+/* header */
+.sd-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+/* no stat badges here any more, so don't pull the header up against the ribbon */
+.sd > .sd-head { margin-bottom: 0; }
+.sd-title { font-size: clamp(1.6rem, 4vw, 2rem); margin: 0; }
+.sd-sub { margin: 0.3rem 0 0; }
+.sd .stat { gap: 0.5rem; padding: 0.4rem 0.95rem; min-height: 40px; }
+.sd .stat b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+/* Admin preview controls must not depend on the teacher-only stylesheet. */
+.sd-preview-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; }
+.sd-preview-label { display: grid; gap: 0.2rem; font-size: 0.8rem; font-weight: 700; }
+.sd-preview-select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--cream) 32%, transparent);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sd-preview-select:focus-visible {
+  outline: none;
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 28%, transparent);
+}
+
+/* skeletons: the global colour equals the card colour, so tint them inside cards */
+.sd .skeleton { background: color-mix(in srgb, var(--cream) 14%, var(--surface)); }
+.sd-skel-block { height: 90px; border-radius: 8px; }
+
+/* class banner */
+
+/* practice cards: 4 across on laptops, 2 by 2 on tablets, 1 column on phones (never a lone card) */
+.sd-offers { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.75rem; }
+@media (min-width: 520px) { .sd-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .sd-offers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .sd-offers.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sd-offers .offer { min-height: 96px; }
+.sd-offers .offer strong { display: block; line-height: 1.25; }
+
+/* cards */
+.sd-grid { align-items: start; }
+.sd-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.sd-card-head .label { margin: 0; }
+.sd .doodle { opacity: 0.14; width: 96px; height: 96px; right: -8px; bottom: -12px; }
+
+/* topic bars */
+.sd-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.05rem; }
+.sd-topic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.92rem; }
+.sd-topic-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; min-width: 0; }
+.sd-topic-val { font-variant-numeric: tabular-nums; }
+.sd-flag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 7px; border-radius: 5px; background: var(--orange); color: var(--navy-deep); }
+.sd .bar { height: 10px; margin-top: 0.5rem; }
+.sd-note { margin: 0.9rem 0 0; font-size: 0.82rem; }
+
+/* lists: revision picks and recent activity */
+.sd-list { list-style: none; margin: 0; padding: 0; }
+.sd-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.sd-list li:first-child { border-top: 0; padding-top: 0.2rem; }
+.sd-list a { min-width: 0; overflow-wrap: anywhere; }
+.sd-score { flex: none; font-variant-numeric: tabular-nums; font-weight: 700; }
+.sd-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.sd-empty p { margin: 0; }
+
+/* keyboard focus: visible on every control, and not clipped by the rounded, overflow-hidden cards */
+.sd a:focus-visible, .sd .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; box-shadow: none; }
+.sd .offer:focus-visible { outline-offset: -5px; }
+.sd .seg-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: -3px; box-shadow: none; border-radius: 0; }
+@media (min-width: 520px) { .sd-offers.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .sd-offers.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60%; } }

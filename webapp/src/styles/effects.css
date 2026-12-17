@@ -1,0 +1,16 @@
+/* Effects: the result banner on the result screen, the confetti, and the CSS that steps aside where GSAP animates (docs/gsap-report.md). */
+.mission { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.mission.pass { background: linear-gradient(110deg, color-mix(in srgb, var(--sage) 45%, var(--surface)), color-mix(in srgb, var(--yellow) 18%, var(--surface))); }
+.mission.retry { background: linear-gradient(110deg, color-mix(in srgb, var(--orange) 25%, var(--surface)), var(--surface)); }
+.mission-word { margin: 0; font-family: var(--font-heading), sans-serif; font-weight: 800; font-size: clamp(1.4rem, 5vw, 2.1rem); letter-spacing: 0.02em; line-height: 1.1; transform-origin: 0 50%; }
+.mission-sub { margin: 0.25rem 0 0; font-size: 0.95rem; }
+.mission-stars { margin-left: auto; display: flex; gap: 0.2rem; font-size: 1.4rem; color: var(--yellow); }
+.mission-stars i { font-style: normal; opacity: 0.25; }
+.mission-stars i.on { opacity: 1; }
+
+/* confetti pieces made by GSAP when a test is passed */
+.fx-burst { position: fixed; z-index: 400; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; }
+
+/* GSAP now drives these, so the old CSS versions step aside (see docs/gsap-report.md) */
+.ribbon > .ribbon-mascot, .orb-streak svg, .ribbon-pop { animation: none; }
+.sd .bar > div { animation: none; }
