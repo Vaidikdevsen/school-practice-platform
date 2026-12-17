@@ -1210,15 +1210,9 @@ html {
 :root[data-theme="light"] .tch-banner-note .tch-switch-btn { color: var(--yellow); }
 
 
-/* ---------- light theme, mocha colour blocks ----------
+/* ---------- light theme, mocha finish ----------
    Solid, confident blocks instead of washed-out tints: white cards with a chunky mocha edge, solid mocha for the
-   main boxes, a chocolate ribbon, and big colour blocks behind the page. Loaded last so it wins. */
-:root[data-theme="light"] body::before {
-  background:
-    url("/bg-blocks.svg") center / cover no-repeat fixed,
-    linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, .6)),
-    url("/landing-sketch.webp") center / cover no-repeat fixed;
-}
+   main boxes, a chocolate ribbon. The page keeps the sketch paper background set above. Loaded last so it wins. */
 :root[data-theme="light"] .card,
 :root[data-theme="light"] .tinted {
   background: #fffdfb;

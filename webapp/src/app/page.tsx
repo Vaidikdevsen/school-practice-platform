@@ -2,26 +2,49 @@ import Link from "next/link";
 import Image from "next/image";
 import "@/styles/arc.css";
 import Icon from "@/components/Icon";
-import CountUp from "@/components/reactbits/CountUp/CountUp";
 import ArcFx from "@/components/landing/ArcFx";
 import ArcHeader from "@/components/landing/ArcHeader";
 import ArcBlocks from "@/components/landing/ArcBlocks";
 
 const SCHOOL = "Chinmaya Vidyalaya, Bokaro Steel City";
 
-// An illustration of the class view, not real data.
-const bars = [
-  { name: "Electricity", v: 82 },
-  { name: "Life processes", v: 71 },
-  { name: "Chemical reactions", v: 64 },
-  { name: "Light", v: 48 },
-];
-
-const papers = [
-  { s: "Mathematics", c: "Class 10 · Original CBSE PDF" },
-  { s: "Science", c: "Class 10 · Original CBSE PDF" },
-  { s: "Physics", c: "Class 12 · Original CBSE PDF" },
-  { s: "Social Science", c: "Class 10 · Original CBSE PDF" },
+const features = [
+  {
+    title: "Real CBSE papers",
+    desc: "Previous-year papers for Class 10 and 12, organized by year and subject, ready on any phone.",
+    img: "/landing/pyqs-preview.webp",
+    w: 1200,
+    h: 750,
+    alt: "BoardPrep Previous-year papers screen showing CBSE year folders and Class 10 papers",
+    tag: "PYQs",
+  },
+  {
+    title: "Timed mock tests",
+    desc: "Full papers under exam conditions with a live countdown timer, marked the moment you submit.",
+    img: "/landing/mock-test-preview.webp",
+    w: 1200,
+    h: 750,
+    alt: "BoardPrep full-screen timed mock test showing countdown timer, question palette, and MCQ card",
+    tag: "Exam mode",
+  },
+  {
+    title: "Ask the AI tutor",
+    desc: "Stuck on a concept or numerical? Open Ask AI from any screen and get step-by-step explanations.",
+    img: "/landing/ai-tutor-preview.webp",
+    w: 1517,
+    h: 948,
+    alt: "BoardPrep Ask AI tutor panel open over the Previous-year papers page, with a glowing particle orb and prompt bar",
+    tag: "AI tutor",
+  },
+  {
+    title: "Doubts, answered by teachers",
+    desc: "Pick your subject, post where you got stuck, and your teacher replies right there—nothing gets lost.",
+    img: "/landing/doubts-preview.webp",
+    w: 1200,
+    h: 750,
+    alt: "BoardPrep Doubts screen with subject selector pills and doubt submission form",
+    tag: "Teacher Q&A",
+  },
 ];
 
 const steps = [
@@ -52,8 +75,8 @@ function Kulhad() {
           <stop offset="1" stopColor="#a9652f" />
         </radialGradient>
         <radialGradient id="kl-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="rgba(255,125,66,0.45)" />
-          <stop offset="1" stopColor="rgba(255,125,66,0)" />
+          <stop offset="0" stopColor="rgba(234,90,21,0.45)" />
+          <stop offset="1" stopColor="rgba(234,90,21,0)" />
         </radialGradient>
       </defs>
       <ellipse className="kl-glow" cx="110" cy="150" rx="105" ry="80" fill="url(#kl-glow)" />
@@ -98,48 +121,24 @@ export default function HomePage() {
             tests in minutes, and school leaders see where every class stands.
           </p>
           <div className="arc-cta">
-            <Link className="arc-pill big" href="/login">Log in <Icon name="chevron" size={16} /></Link>
+            <Link className="arc-pill big" href="/login">
+              Log in <Icon name="chevron" size={16} />
+            </Link>
             <a className="arc-ghost" href="#how">See how it works</a>
           </div>
         </div>
 
-        <figure className="arc-app arc-wrap" aria-label="Illustration of the class view">
-          <div className="arc-app-bar" aria-hidden="true"><i /><i /><i /></div>
-          <div className="arc-app-body">
-            <aside className="arc-side" aria-hidden="true">
-              <div className="arc-school"><span>B</span><b>Class view</b></div>
-              <ul>
-                <li className="on">Overview</li>
-                <li>Class 10<em>4</em></li>
-                <li>Class 12</li>
-                <li>Mock tests</li>
-                <li>Doubts<em>2</em></li>
-              </ul>
-              <p>Reports</p>
-              <ul><li>Weak chapters</li><li>Activity</li><li>Leaderboard</li></ul>
-            </aside>
-            <div className="arc-main">
-              <header>
-                <span className="arc-hash">#</span>
-                <div><b>Class 10 overview</b><small>Example, not real data</small></div>
-              </header>
-              <div className="arc-kpis">
-                <div><b><CountUp to={86} suffix="%" duration={1.8} delay={0.4} /></b><small>students active this week</small></div>
-                <div><b><CountUp to={71} suffix="%" duration={1.8} delay={0.5} /></b><small>class average</small></div>
-              </div>
-              <p className="arc-sub">Readiness by chapter</p>
-              {bars.map((b) => (
-                <div key={b.name} className={`arc-bar ${b.v >= 70 ? "ok" : b.v >= 55 ? "mid" : "low"}`}>
-                  <span>{b.name}</span>
-                  <i><u style={{ width: `${b.v}%` }} /></i>
-                  <b>{b.v}%</b>
-                </div>
-              ))}
-              <div className="arc-msg">
-                <span className="arc-av">T</span>
-                <div><b>Teacher</b><p>Light needs another look before the exam. I have posted a revision sheet.</p></div>
-              </div>
-            </div>
+        <figure className="arc-app arc-wrap" aria-label="BoardPrep student study dashboard">
+          <div className="arc-app-shot">
+            <Image
+              src="/landing/dashboard-preview.webp"
+              width={1890}
+              height={945}
+              quality={90}
+              priority
+              sizes="(max-width: 960px) 100vw, 1150px"
+              alt="BoardPrep student dashboard showing Question of the Day, practice cards, and Ask AI"
+            />
           </div>
         </figure>
       </section>
@@ -152,46 +151,27 @@ export default function HomePage() {
             <p>Four things, done simply.</p>
           </div>
           <div className="arc-bento">
-            <article className="arc-card span2" data-arc>
-              <div className="arc-viz">
-                <ul className="arc-list">
-                  {papers.map((p) => (
-                    <li key={p.s}><span className="arc-doc"><Icon name="study" size={16} /></span><div><b>{p.s}</b><small>{p.c}</small></div><em>PDF</em></li>
-                  ))}
-                </ul>
-              </div>
-              <h3>Real CBSE papers</h3>
-              <p>Previous-year papers for Class 10 and 12, in one place and ready on any phone.</p>
-            </article>
-            <article className="arc-card" data-arc>
-              <div className="arc-viz center">
-                <div className="arc-clock"><b>45:00</b><small>Full screen · 3 warnings</small></div>
-              </div>
-              <h3>Timed mock tests</h3>
-              <p>Full papers under exam conditions, marked the moment they are submitted.</p>
-            </article>
-            <article className="arc-card" data-arc>
-              <div className="arc-viz">
-                <div className="arc-chat">
-                  <span className="me">If 2x + 6 = 14, what is x?</span>
-                  <span className="ai">Subtract 6 from both sides, then divide by 2. So x = 4.</span>
-                  <i className="arc-bar-ai" />
+            {features.map((f) => (
+              <article key={f.title} className="arc-card" data-arc>
+                <div className="arc-viz shot">
+                  <Image
+                    src={f.img}
+                    width={f.w}
+                    height={f.h}
+                    quality={90}
+                    sizes="(max-width: 960px) 100vw, 640px"
+                    alt={f.alt}
+                  />
                 </div>
-              </div>
-              <h3>Ask the AI tutor</h3>
-              <p>Study questions get full answers. Attach a photo or a PDF of the question.</p>
-            </article>
-            <article className="arc-card" data-arc>
-              <div className="arc-viz">
-                <div className="arc-thread">
-                  <div><span className="arc-av">S</span><p>I did not understand step 3 of Q5.</p></div>
-                  <div className="t"><span className="arc-av hot">T</span><p>Divide both sides by 2 first. I added a worked example.</p></div>
-                  <span className="arc-done"><Icon name="check" size={12} /> Answered by your teacher</span>
+                <div className="arc-card-foot">
+                  <div>
+                    <span className="arc-card-tag">{f.tag}</span>
+                    <h3>{f.title}</h3>
+                    <p>{f.desc}</p>
+                  </div>
                 </div>
-              </div>
-              <h3>Doubts, answered by teachers</h3>
-              <p>Post a doubt and your teacher replies. Nothing gets lost in a chat group.</p>
-            </article>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -258,7 +238,9 @@ export default function HomePage() {
           <h2>Want to see it working?</h2>
           <p>Log in with your school email and registration number or Employee ID. It is free for the school&rsquo;s students and teachers.</p>
           <div className="arc-cta center">
-            <Link className="arc-pill big white" href="/login">Log in</Link>
+            <Link className="arc-pill big white" href="/login">
+              Log in <Icon name="chevron" size={16} />
+            </Link>
             <Link className="arc-ghost light" href="/team">Let&rsquo;s collaborate</Link>
           </div>
         </div>
